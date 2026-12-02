@@ -46,4 +46,4 @@ Run focused tests from data to presentation, then build both applications:
 4. `npm run build --prefix octofit-tracker/backend` — failures indicate backend TypeScript or build configuration errors.
 5. `npm run build --prefix octofit-tracker/frontend` — failures indicate frontend TypeScript or Vite build errors.
 
-Last observed baseline: data tests had 4 failures (the seed test passed), API tests had 4 failures, and frontend tests had 15 failures. Builds have not been run.
+Last observed test baseline: data tests had 4 failures (the seed test passed), API tests had 4 failures, and frontend tests had 15 failures. During plan validation, the backend and frontend build commands both passed.
