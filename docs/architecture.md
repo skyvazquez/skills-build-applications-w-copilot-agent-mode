@@ -28,13 +28,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- Presentation tier: Keep React components focused on rendering and interaction. Fetch through the shared API client using relative `/api` paths; show accessible loading, error, and empty states.
-- Logic tier: Keep Express routes as thin HTTP adapters and put validation and business rules in the service layer. Return deliberate 4xx responses for invalid input or missing records; let unexpected failures reach the error handler.
-- Data tier: Use Mongoose schemas for required fields, references, and safe defaults. Seed fixtures idempotently without deleting or overwriting unrelated records.
-- Activity tracking: Validate that submitted user and team IDs are well-formed and refer to existing records before writing. Store the references, activity type, and minutes; calculate one point per minute and set the occurrence time on the server.
-- Team management: Require a name and mascot, default omitted members to an empty list, and preserve the submitted name and mascot in create and list responses.
-- Leaderboard: Sum activity points by team, sort by total descending with team name as a stable tie-breaker, and assign 1-based ranks.
-- Workout suggestions: Find the user by email, prefer workouts matching their fitness goal and otherwise use recent activity as the focus. Include a human-readable reason; return a 4xx when the user does not exist.
+- Presentation tier decision: Keep React components focused on rendering and interaction. Fetch through the shared API client using relative `/api` paths and show accessible loading, error, success, and empty states.
+- Logic tier decision: Keep Express routes as thin HTTP adapters and put validation and business rules in the service layer. Return deliberate 4xx responses for invalid input or missing records and let unexpected failures reach the error handler.
+- Data tier decision: Use Mongoose schemas for required fields, references, and safe defaults. Seed fixtures idempotently with upserts and preserve unrelated records.
+- Activity tracking approach: Validate submitted user and team IDs and existence before writing. Store the references, activity type, and minutes; calculate one point per minute and set the occurrence time on the server.
+- Team management approach: Require a name and mascot, default omitted members to an empty list, and preserve the submitted name and mascot in create and list responses.
+- Leaderboard approach: Sum activity points by team, sort by total descending with team name as a stable tie-breaker, and assign 1-based ranks.
+- Workout suggestions approach: Find the user by email, prefer workouts matching their fitness goal, otherwise use recent activity as the focus, include a human-readable reason, and return a deliberate 4xx when the user does not exist.
 
 ## Test plan
 
